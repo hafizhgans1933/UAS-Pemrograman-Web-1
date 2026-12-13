@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop Design Grafis Hafizh SI</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Rainbow Aurora Background Layer -->
+  <div class="rainbow-bg" aria-hidden="true">
+    <div class="rainbow-orb orb-1"></div>
+    <div class="rainbow-orb orb-2"></div>
+    <div class="rainbow-orb orb-3"></div>
+    <div class="rainbow-orb orb-4"></div>
+  </div>
+  <div class="rainbow-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Semantic Header & Sticky Glass Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon">CC</span>
+        <span>Workshop <span class="rainbow-text">Design Grafis Hafizh</span></span>
+      </a>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-toggle" aria-label="Buka Menu">☰</button>
+
+      <nav aria-label="Navigasi Utama">
+        <ul id="primaryNavLinks" class="nav-links">
+          <li><a href="index.html" class="active">Beranda & Kelas</a></li>
+          <li><a href="jadwal.html" class="">Jadwal Kegiatan</a></li>
+          <li><a href="tiket.html" class="">Pesan Tiket</a></li>
+          <li>
+            <a href="peserta.html" class="">
+              E-Ticket Saya <span class="badge-count js-ticket-badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="glass-rainbow hero-box">
+          <div>
+            <span class="pill-tag">✨ Design Festival & Workshop 2026</span>
+            <h1>Eksplorasi Dunia <span class="rainbow-text">Desain Grafis</span> Bersama Hafizh Gans</h1>
+            <p>
+              Platform resmi informasi kegiatan, jadwal sesi praktik, pendaftaran peserta, dan pemesanan E-Ticket
+              workshop UI/UX, Branding, 3D Iridescent, hingga Motion Graphics.
+            </p>
+            <div class="hero-actions">
+              <a href="tiket.html" class="btn btn-rainbow">🎟️ Daftar & Pesan Tiket</a>
+              <a href="jadwal.html" class="btn btn-glass">📅 Lihat Jadwal Lengkap</a>
+            </div>
+          </div>
+
+          <!-- Live Dashboard Stats -->
+          <aside class="stats-grid" aria-label="Statistik Workshop">
+            <div class="stat-tile">
+              <div class="stat-value rainbow-text" id="statTotalWorkshops">6 Kelas</div>
+              <div class="stat-label">Materi Praktik Desain</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-value" style="color: #00f59b;" id="statRemainingSeats">180 Kursi</div>
+              <div class="stat-label">Sisa Kuota Tersedia</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-value" style="color: #00d2ff;" id="statRegisteredCount">0 Peserta</div>
+              <div class="stat-label">Tiket Terpesan (Live)</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-value" style="color: #ffe600;">3 Hari</div>
+              <div class="stat-label">19 – 21 Desember 2026</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Workshop Section -->
+    <section class="section" id="katalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Katalog <span class="rainbow-text">Kelas Workshop</span></h2>
+            <p class="section-subtitle">Pilih kelas desain grafis sesuai minatmu, lihat keterangan, dan amankan kursi sebelum penuh.</p>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="glass-card filter-bar">
+          <div class="filter-pills" role="group" aria-label="Filter Kategori Workshop">
+            <button type="button" class="filter-btn active js-cat-filter" data-category="Semua">Semua Kelas</button>
+            <button type="button" class="filter-btn js-cat-filter" data-category="UI/UX Design">UI/UX Design</button>
+            <button type="button" class="filter-btn js-cat-filter" data-category="Branding & Logo">Branding & Logo</button>
+            <button type="button" class="filter-btn js-cat-filter" data-category="3D & Motion">3D & Motion</button>
+            <button type="button" class="filter-btn js-cat-filter" data-category="Typography & Print">Typography & Print</button>
+          </div>
+
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="search" id="workshopSearchInput" placeholder="Cari judul kelas atau mentor..." aria-label="Cari workshop" />
+          </div>
+        </div>
+
+        <!-- Dynamic Cards Grid -->
+        <div id="workshopCatalogGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (jQuery Accordion) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Pertanyaan Umum <span class="rainbow-text">(FAQ)</span></h2>
+            <p class="section-subtitle">Informasi penting seputar perlengkapan peserta, sertifikat, dan kode promo mahasiswa.</p>
+          </div>
+        </div>
+
+        <div class="glass-card faq-item">
+          <button type="button" class="faq-question">
+            <span>1. Apakah peserta wajib membawa laptop sendiri saat workshop?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p style="padding-top: 12px;">
+              Peserta disarankan membawa laptop yang sudah terinstal Figma, Adobe Illustrator, atau Blender sesuai kelas yang dipilih.
+              Namun panitia juga menyediakan unit PC workstation di Lab Kreatif A bagi peserta yang membutuhkan.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card faq-item">
+          <button type="button" class="faq-question">
+            <span>2. Bagaimana cara mendapatkan diskon mahasiswa pada pemesanan tiket?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p style="padding-top: 12px;">
+              Pilih jenis tiket <strong>Student Pass (-20%)</strong> pada halaman Pesan Tiket, dan gunakan kode promo
+              <strong>UNPAM2026</strong> untuk tambahan potongan 20% saat checkout!
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card faq-item">
+          <button type="button" class="faq-question">
+            <span>3. Apakah setiap peserta mendapatkan E-Certificate dan aset materi?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p style="padding-top: 12px;">
+              Ya! Seluruh pemegang tiket Regular, Student, maupun VIP akan memperoleh E-Certificate resmi ber-QR Code,
+              file sumber proyek (source file), serta rekaman sesi workshop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal keterangan Workshop (jQuery Powered) -->
+  <div id="syllabusModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalWsTitle">
+    <div class="glass-rainbow modal-dialog">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <span id="modalWsCategory" class="badge-glass">Kategori</span>
+        <button type="button" id="closeSyllabusModal" class="btn btn-glass btn-sm">✕ Tutup</button>
+      </div>
+      <h3 id="modalWsTitle" style="font-size: 1.45rem; margin-bottom: 6px;">Judul Workshop</h3>
+      <p id="modalWsMentor" style="color: #00d2ff; font-size: 0.9rem; margin-bottom: 18px;">Mentor</p>
+      <h4 style="margin-bottom: 10px; font-size: 1rem;">Materi & keterangan Praktik:</h4>
+      <ul id="modalWsSyllabusList" style="padding-left: 20px; color: var(--text-secondary); margin-bottom: 24px;"></ul>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <a id="modalBookLink" href="tiket.html" class="btn btn-rainbow">🎟️ Lanjut Pesan Tiket</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong> Design Grafis Workshop 2026</strong> — Event & Ticket Management (Workshop Desain Grafis)
+      </div>
+      <div>
+        UAS Pemrograman Web 1 • Prodi Sistem Informasi S-1 • Universitas Pamulang Kampus Serang (Absen 7)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Element -->
+  <div id="appToast" class="toast-notification" role="status" aria-live="polite"></div>
+
+  <!-- jQuery CDN & Application Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran & Pemesanan Tiket — ChromaCraft Studio</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Rainbow Aurora Background Layer -->
+  <div class="rainbow-bg" aria-hidden="true">
+    <div class="rainbow-orb orb-1"></div>
+    <div class="rainbow-orb orb-2"></div>
+    <div class="rainbow-orb orb-3"></div>
+    <div class="rainbow-orb orb-4"></div>
+  </div>
+  <div class="rainbow-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Semantic Header & Sticky Glass Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon">CC</span>
+        <span>ChromaCraft <span class="rainbow-text">Workshop</span></span>
+      </a>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-toggle" aria-label="Buka Menu">☰</button>
+
+      <nav aria-label="Navigasi Utama">
+        <ul id="primaryNavLinks" class="nav-links">
+          <li><a href="index.html" class="">Beranda & Kelas</a></li>
+          <li><a href="jadwal.html" class="">Jadwal Kegiatan</a></li>
+          <li><a href="tiket.html" class="active">Pesan Tiket</a></li>
+          <li>
+            <a href="peserta.html" class="">
+              E-Ticket Saya <span class="badge-count js-ticket-badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="pill-tag">🎟️ Registrasi Peserta Online</span>
+            <h1 class="section-title">Pendaftaran & <span class="rainbow-text">Pemesanan Tiket</span></h1>
+            <p class="section-subtitle">Lengkapi biodata peserta, pilih paket tiket, dan terbitkan E-Ticket instan Anda.</p>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Form Pendaftaran Peserta -->
+          <div class="glass-rainbow form-panel">
+            <h2 style="font-size: 1.35rem; margin-bottom: 20px;">Formulir Data Peserta</h2>
+            <form id="ticketBookingForm" novalidate>
+              <div class="form-group full">
+                <label for="workshopSelect">Pilih Kelas Workshop *</label>
+                <select id="workshopSelect" class="form-control" required></select>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="fullName">Nama Lengkap Peserta *</label>
+                  <input type="text" id="fullName" class="form-control" placeholder="Contoh: Rina Maharani" />
+                  <span id="errFullName" class="error-msg"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="institution">Asal Kampus / Instansi *</label>
+                  <input type="text" id="institution" class="form-control" placeholder="Contoh: Universitas Pamulang" />
+                  <span id="errInstitution" class="error-msg"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Alamat Email Aktif *</label>
+                  <input type="email" id="email" class="form-control" placeholder="nama@email.com" />
+                  <span id="errEmail" class="error-msg"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Nomor WhatsApp *</label>
+                  <input type="tel" id="phone" class="form-control" placeholder="081234567890" />
+                  <span id="errPhone" class="error-msg"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="ticketTier">Kategori Tiket *</label>
+                  <select id="ticketTier" class="form-control">
+                    <option value="regular">Regular Pass (Harga Normal)</option>
+                    <option value="student">Student Pass (Diskon Mahasiswa 20%)</option>
+                    <option value="vip">VIP Creative Kit (+Rp 75.000 — Merch & Print)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="ticketQty">Jumlah Tiket (1–5) *</label>
+                  <input type="number" id="ticketQty" class="form-control" value="1" min="1" max="5" />
+                  <span id="errQty" class="error-msg"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="promoCode">Kode Promo (Opsional — Coba: <code>UNPAM2026</code> atau <code>RAINBOW15</code>)</label>
+                <div class="promo-row">
+                  <input type="text" id="promoCode" class="form-control" placeholder="Masukkan kode promo..." />
+                  <button type="button" id="applyPromoBtn" class="btn btn-glass">Gunakan</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 10px;">
+                <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: 500;">
+                  <input type="checkbox" id="agreeTerms" style="margin-top: 4px; width: 17px; height: 17px;" />
+                  <span>Saya menyatakan data peserta sudah benar dan bersedia mengikuti tata tertib workshop.</span>
+                </label>
+                <span id="errAgree" class="error-msg"></span>
+              </div>
+
+              <button type="submit" class="btn btn-rainbow" style="width: 100%; margin-top: 8px; padding: 14px;">
+                ✨ Konfirmasi & Terbitkan E-Ticket
+              </button>
+            </form>
+          </div>
+
+          <!-- Ringkasan Kalkulasi Biaya -->
+          <aside class="glass-card summary-panel" aria-label="Ringkasan Pembayaran">
+            <h3 style="font-size: 1.25rem; margin-bottom: 18px;">Ringkasan Pesanan</h3>
+
+            <div class="summary-line">
+              <span style="color: var(--text-muted);">Workshop</span>
+              <strong id="sumWorkshopName" style="text-align: right; max-width: 62%;">-</strong>
+            </div>
+            <div class="summary-line">
+              <span style="color: var(--text-muted);">Jadwal</span>
+              <span id="sumSchedule" style="text-align: right;">-</span>
+            </div>
+            <div class="summary-line">
+              <span style="color: var(--text-muted);">Paket Tiket</span>
+              <span id="sumTier">-</span>
+            </div>
+            <div class="summary-line">
+              <span style="color: var(--text-muted);">Subtotal</span>
+              <span id="sumSubtotal">Rp 0</span>
+            </div>
+            <div class="summary-line">
+              <span style="color: var(--text-muted);">Diskon Promo</span>
+              <span id="sumDiscount" style="color: #ffe600;">- Rp 0</span>
+            </div>
+
+            <div class="summary-total">
+              <span>Total Bayar</span>
+              <span id="sumGrandTotal" class="rainbow-text">Rp 0</span>
+            </div>
+
+            <div style="margin-top: 22px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,0.06); font-size: 0.84rem; color: var(--text-secondary);">
+              💡 <strong>Info Instan:</strong> Setelah konfirmasi, E-Ticket dengan kode booking & QR Code akan langsung tersimpan di menu <strong>E-Ticket Saya</strong> dan kuota kelas otomatis diperbarui.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>ChromaCraft Creative Workshop 2026</strong> — Event & Ticket Management (Workshop Desain Grafis)
+      </div>
+      <div>
+        UAS Pemrograman Web 1 • Prodi Sistem Informasi S-1 • Universitas Pamulang Kampus Serang (Absen 7)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Element -->
+  <div id="appToast" class="toast-notification" role="status" aria-live="polite"></div>
+
+  <!-- jQuery CDN & Application Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
